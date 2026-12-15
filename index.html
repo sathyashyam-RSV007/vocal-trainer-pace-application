@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pace Reader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <h1>Pace Reader</h1>
+  <p class="sub">Paste your text, set your pace, and read along with the highlight.</p>
+  <textarea id="inp" placeholder="Paste a paragraph or up to 1000 words here" aria-label="Text to read"></textarea>
+  <p id="msg" role="status"></p>
+  <div class="row">
+    <button id="bSet">Settings</button>
+    <button id="bGo" class="go">Begin</button>
+    <span class="count" id="count">0 words</span>
+  </div>
+</main>
+
+<main id="reader" hidden>
+  <div id="text"></div>
+</main>
+<div class="bar" id="bar" hidden>
+  <button id="bBack">Edit text</button>
+  <button id="bRe">Restart</button>
+  <button id="bPause" class="go">Pause</button>
+</div>
+<div class="cd" id="cd" hidden></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="card" role="dialog" aria-label="Settings">
+    <h2>Settings</h2>
+    <label for="wpm">Reading pace: <span class="val" id="wv"></span> words per minute</label>
+    <input type="range" id="wpm" min="60" max="220" step="5">
+    <label>Highlight colour</label>
+    <div class="sw" id="sw"></div>
+    <label for="sz">Text size: <span class="val" id="zv"></span> px</label>
+    <input type="range" id="sz" min="28" max="72" step="2">
+    <label for="gc">Comma gap: <span class="val" id="gcv"></span> sec</label>
+    <input type="range" id="gc" min="0" max="2" step="0.05">
+    <label for="gs">Full stop gap (. ! ?): <span class="val" id="gsv"></span> sec</label>
+    <input type="range" id="gs" min="0" max="3" step="0.05">
+    <label for="go">Other gap (; : dash): <span class="val" id="gov"></span> sec</label>
+    <input type="range" id="go" min="0" max="2" step="0.05">
+    <label>Preview</label>
+    <span class="prev">highlight</span>
+    <button class="go" id="bDone">Done</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
